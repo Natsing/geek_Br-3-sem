@@ -59,7 +59,7 @@ class BookingContactContractTests(unittest.TestCase):
             "The booking-goal script must ship with the published site",
         )
         self.assertIn(
-            '<script defer src="booking-metrika.js"></script>',
+            '<script defer src="booking-metrika.js?v=20261109"></script>',
             self.html,
         )
 
@@ -75,18 +75,20 @@ class BookingContactContractTests(unittest.TestCase):
                 if (name === 'click') clickHandler = handler;
               }
             };
-            const window = {ym: (...args) => calls.push(args)};
+            const window = {ym: (...args) => calls.push(args),
+              location: new URL('https://docbratus.ru/'), __docbratusCounterInitialized: true};
 
-            vm.runInNewContext(fs.readFileSync(process.argv[1], 'utf8'), {document, window});
+            vm.runInNewContext(fs.readFileSync(process.argv[1], 'utf8'), {document, window, URL});
             if (typeof clickHandler !== 'function') {
               throw new Error('booking click handler was not registered');
             }
 
             const link = {
+              closest: () => null,
               getAttribute: (name) => name === 'data-metrika-goal' ? 'click_telegram' : null
             };
             const child = {
-              closest: (selector) => selector === '[data-metrika-goal]' ? link : null
+              closest: (selector) => selector === 'a[href]' ? link : null
             };
             clickHandler({target: child});
             process.stdout.write(JSON.stringify(calls));
@@ -102,7 +104,9 @@ class BookingContactContractTests(unittest.TestCase):
         self.assertEqual(completed.returncode, 0, completed.stderr)
         self.assertEqual(
             json.loads(completed.stdout),
-            [[109936294, "reachGoal", "click_telegram"]],
+            [[109936294, "reachGoal", "click_telegram", {
+                "page_type": "home", "page_id": "home", "placement": "body"
+            }]],
         )
 
     def test_every_booking_channel_link_has_its_goal(self) -> None:
