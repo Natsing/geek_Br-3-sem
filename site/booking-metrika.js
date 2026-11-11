@@ -8,7 +8,15 @@
     'povrezhdenie-meniska-uprazhneniya-i-vosstanovlenie',
     'adgezivnyj-kapsulit-zamorozhennoe-plecho',
     'povrezhdenie-vrashchatelnoj-manzhety-plecha',
-    'rehabilitaciya-posle-endoprotezirovaniya-tazobedrennogo-sustava'
+    'rehabilitaciya-posle-endoprotezirovaniya-tazobedrennogo-sustava',
+    'razryv-sustavnoy-guby-plecha',
+    'golovnaya-bol-napryazheniya-lfk',
+    'bol-v-shee-uprazhneniya-i-nagruzka',
+    'bol-v-poyasnice-otdaet-v-nogu',
+    'patellofemoralnaya-bol-kolena',
+    'artroz-kolena-uprazhneniya-reabilitaciya',
+    'reabilitaciya-posle-shva-meniska',
+    'reabilitaciya-posle-razryva-ahillova-suhozhiliya'
   ];
   var contacts=['click_telegram','click_phone','click_max','click_lasalute','click_smp_med'];
   function siteURL(url){return url.protocol==='https:'&&['docbratus.ru','www.docbratus.ru'].indexOf(url.hostname)!==-1;}
