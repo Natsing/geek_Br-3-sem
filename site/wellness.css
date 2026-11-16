@@ -21,9 +21,12 @@
 .well-switch{display:flex;gap:5px;padding:5px;background:#e8f4fb;border:1px solid var(--sky-2);border-radius:12px;width:fit-content;margin-bottom:36px}
 .well-switch a{padding:9px 17px;font-size:14px;line-height:1.4;color:var(--muted);font-weight:600;border-radius:8px;display:flex;align-items:center}
 .well-switch a[aria-current]{background:white;color:var(--navy);box-shadow:var(--shadow-sm)}
-.well-intro-section h1{max-width:850px;font-size:clamp(32px,4.2vw,48px);line-height:1.13;letter-spacing:-.035em;color:var(--navy);margin:19px 0 20px;font-weight:800}
-.well-author{display:flex;align-items:center;gap:12px;margin-top:24px}
-.well-author-photo{flex:0 0 64px;width:64px;height:64px;object-fit:cover;object-position:50% 28%;background:var(--sky);border:1px solid var(--sky-3);border-radius:14px}
+.well-intro-section{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,340px);grid-template-areas:"title portrait" "copy portrait";align-items:center;column-gap:clamp(28px,6vw,84px)}
+.well-intro-section h1{grid-area:title;align-self:end;max-width:850px;font-size:clamp(32px,4.2vw,48px);line-height:1.13;letter-spacing:-.035em;color:var(--navy);margin:0 0 20px;font-weight:800}
+.well-intro-copy{grid-area:copy;align-self:start}
+.well-author{margin-top:24px}
+.well-portrait{grid-area:portrait;width:100%;margin:0;overflow:hidden;border:1px solid var(--sky-2);border-radius:24px;background:#fff;box-shadow:0 12px 34px rgba(15,52,87,.075)}
+.well-author-photo{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 40%}
 .well-author strong{display:block;color:var(--navy);font-size:14px}.well-author p span{display:block;font-size:13px;line-height:1.55;color:var(--muted);margin-top:3px}
 .well-location{margin-top:18px;font-size:14px;line-height:1.65;color:var(--muted);max-width:810px}.well-location strong{color:var(--navy)}
 .well-formats{margin-top:54px}
@@ -66,7 +69,8 @@
 @media(max-width:760px){
  .nav-links{top:72px}.nav-links.open{max-height:calc(100dvh - 72px)}
  .well-main{padding-top:92px}.well-switch{width:100%;margin-bottom:28px;gap:4px}.well-switch a{flex:1;justify-content:center;text-align:center;padding:10px 8px;font-size:12px}
- .well-intro-section h1{font-size:clamp(27px,8.2vw,32px);margin-top:17px}.well-intro{font-size:16px;line-height:1.65}
+ .well-intro-section{grid-template-columns:minmax(0,1fr);grid-template-areas:"title" "portrait" "copy";row-gap:20px}.well-portrait{width:min(100%,310px);justify-self:center}
+ .well-intro-section h1{font-size:clamp(27px,8.2vw,32px);margin:10px 0 0}.well-intro{font-size:16px;line-height:1.65}
  .well-formats{margin-top:36px}.well-section-head{display:block}.well-section-head>p{text-align:left;margin-top:12px}.well-section-head h2{font-size:26px}
  .well-grid{grid-template-columns:1fr;gap:16px}.well-card{padding:23px}.well-card h3{font-size:22px}.well-card-copy{font-size:15px}
  .well-card-bottom{display:block}.well-card-bottom .btn{width:100%;margin-top:19px;font-size:16px}.well-price{font-size:32px}

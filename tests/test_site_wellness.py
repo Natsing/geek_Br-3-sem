@@ -11,6 +11,7 @@ class Page(HTMLParser):
     def __init__(self, path):
         super().__init__()
         self.links, self.assets, self.ids, self.contacts = [], [], set(), []
+        self.images = []
         self.canonical, self.robots = None, ''
         self.feed(path.read_text(encoding='utf-8'))
 
@@ -24,6 +25,7 @@ class Page(HTMLParser):
             if 'data-wellness-contact' in a: self.contacts.append(a['href'])
         if tag == 'link' and a.get('href'): self.assets.append(a['href'])
         if tag in ('img', 'script') and a.get('src'): self.assets.append(a['src'])
+        if tag == 'img': self.images.append(a)
 
 class WellnessTests(unittest.TestCase):
     def test_public_page_is_discoverable_at_its_canonical_url(self):
@@ -53,9 +55,16 @@ class WellnessTests(unittest.TestCase):
         self.assertTrue((SITE / 'wellness.html').is_file(), 'Separate wellness page missing')
         self.assertEqual(Page(SITE / 'wellness.html').contacts, ['https://t.me/DocBratus'] * 5)
 
-    def test_author_block_reuses_real_site_portrait(self):
-        text = (SITE / 'wellness.html').read_text(encoding='utf-8')
-        self.assertRegex(text, r'<div class="well-author">\s*<img[^>]+src="doctor\.jpg"')
-        self.assertTrue((SITE / 'doctor.jpg').is_file())
+    def test_wellness_portrait_uses_a_full_size_local_photo_with_alt_text(self):
+        page = Page(SITE / 'wellness.html')
+        photos = [image for image in page.images if 'well-author-photo' in image.get('class', '').split()]
+        self.assertEqual(len(photos), 1)
+        photo = photos[0]
+        self.assertIn('Михаил Братусь', photo.get('alt', ''))
+        self.assertGreaterEqual(int(photo.get('width', '0')), 600)
+        self.assertGreater(int(photo.get('height', '0')), int(photo['width']))
+        url = urlsplit(photo.get('src', ''))
+        self.assertFalse(url.scheme or url.netloc)
+        self.assertTrue((SITE / url.path).is_file())
 
 if __name__ == '__main__': unittest.main()
