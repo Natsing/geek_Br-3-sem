@@ -20,6 +20,13 @@ class ConsultationPageContractTests(unittest.TestCase):
         self.assertIn(next_marker, self.html)
         return self.html[self.html.index(marker) : self.html.index(next_marker)]
 
+    def pricing_card(self, name: str) -> str:
+        pricing = self.section("<!-- ============ PRICING", '<section class="section wellness-teaser"')
+        title = f"<h3>{name}</h3>"
+        self.assertIn(title, pricing)
+        start = pricing.index(title)
+        return pricing[start : pricing.index("</article>", start)]
+
     def test_consultation_and_memo_lead_into_existing_results(self) -> None:
         markers = (
             "<!-- ============ CONSULTATION",
@@ -47,9 +54,10 @@ class ConsultationPageContractTests(unittest.TestCase):
             "Индивидуальная памятка",
             "фотографиями ваших упражнений",
             "ответы на вопросы",
-            "формат первичной консультации за 8 000 ₽",
+            "Первичный и повторный приём в клинике — 8 000 ₽",
         ):
             self.assertIn(expected, consultation)
+        self.assertNotRegex(consultation, r"6\s000\s₽")
 
     def test_memo_carousel_uses_two_real_preview_images(self) -> None:
         memo = self.section(
@@ -95,13 +103,10 @@ class ConsultationPageContractTests(unittest.TestCase):
         )
 
         for expected in (
-            "Первичный приём",
-            "6 000 ₽",
-            "Первичный приём + индивидуальная PDF-памятка",
-            "8 000 ₽",
             "15 000 ₽",
             "в пределах МКАД · за МКАД — по согласованию",
             "Онлайн-консультация",
+            "Онлайн-занятие с врачом",
             "Разбор МРТ / КТ",
             "5 000 ₽",
             "14 900 ₽",
@@ -109,8 +114,26 @@ class ConsultationPageContractTests(unittest.TestCase):
         ):
             self.assertIn(expected, pricing)
 
+    def test_clinic_has_one_price_for_primary_and_repeat_with_memo(self) -> None:
+        card = self.pricing_card("Приём в клинике")
+        self.assertIn("Первичный и повторный приём", card)
+        self.assertIn("Персональная PDF-памятка входит в стоимость", card)
+        self.assertNotRegex(card, r"6\s000\s₽")
+        self.assertEqual(card.count("8 000 ₽"), 1)
+
+    def test_online_consultation_and_doctor_session_are_separate_at_seven_thousand(self) -> None:
+        consultation = self.pricing_card("Онлайн-консультация")
+        session = self.pricing_card("Онлайн-занятие с врачом")
+        for card in (consultation, session):
+            self.assertIn("7 000 ₽", card)
+            self.assertIn('href="#booking"', card)
+            self.assertNotRegex(card, r"6\s900\s₽")
+        self.assertIn("Составление индивидуальной памятки", consultation)
+        self.assertIn("Записаться на консультацию", consultation)
+        self.assertIn("Записаться на занятие", session)
+
     def test_home_visit_has_approved_price_and_individual_memo(self) -> None:
-        pricing = self.section("<h3>Выезд на дом</h3>", "<h3>Онлайн-консультация</h3>")
+        pricing = self.pricing_card("Выезд на дом")
         self.assertIn("15 000 ₽", pricing)
         self.assertIn("Индивидуальная PDF-памятка с упражнениями", pricing)
         self.assertNotIn("10 000 ₽", pricing)

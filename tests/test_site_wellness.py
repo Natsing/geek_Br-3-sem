@@ -53,4 +53,9 @@ class WellnessTests(unittest.TestCase):
         self.assertTrue((SITE / 'wellness.html').is_file(), 'Separate wellness page missing')
         self.assertEqual(Page(SITE / 'wellness.html').contacts, ['https://t.me/DocBratus'] * 5)
 
+    def test_author_block_reuses_real_site_portrait(self):
+        text = (SITE / 'wellness.html').read_text(encoding='utf-8')
+        self.assertRegex(text, r'<div class="well-author">\s*<img[^>]+src="doctor\.jpg"')
+        self.assertTrue((SITE / 'doctor.jpg').is_file())
+
 if __name__ == '__main__': unittest.main()

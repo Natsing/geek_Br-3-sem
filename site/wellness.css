@@ -23,7 +23,7 @@
 .well-switch a[aria-current]{background:white;color:var(--navy);box-shadow:var(--shadow-sm)}
 .well-intro-section h1{max-width:850px;font-size:clamp(32px,4.2vw,48px);line-height:1.13;letter-spacing:-.035em;color:var(--navy);margin:19px 0 20px;font-weight:800}
 .well-author{display:flex;align-items:center;gap:12px;margin-top:24px}
-.well-author-mark{display:grid;place-items:center;flex:0 0 43px;height:43px;background:var(--sky);border:1px solid var(--sky-3);border-radius:12px;color:var(--blue-dk);font-weight:750;font-size:13px}
+.well-author-photo{flex:0 0 64px;width:64px;height:64px;object-fit:cover;object-position:50% 28%;background:var(--sky);border:1px solid var(--sky-3);border-radius:14px}
 .well-author strong{display:block;color:var(--navy);font-size:14px}.well-author p span{display:block;font-size:13px;line-height:1.55;color:var(--muted);margin-top:3px}
 .well-location{margin-top:18px;font-size:14px;line-height:1.65;color:var(--muted);max-width:810px}.well-location strong{color:var(--navy)}
 .well-formats{margin-top:54px}
