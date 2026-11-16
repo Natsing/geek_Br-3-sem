@@ -12,13 +12,14 @@ class WellnessPriceRevisionTests(unittest.TestCase):
         html = PAGE.read_text(encoding='utf-8')
         prices = re.findall(r'<p class="well-price">([\d ]+)&nbsp;₽', html)
         self.assertEqual([int(p.replace(' ', '')) for p in prices],
-                         [6000, 8000, 6900, 15000, 14900])
+                         [8000, 7000, 15000, 14900])
 
-    def test_first_card_explicitly_covers_introductory_and_repeat_sessions(self):
+    def test_in_person_session_has_a_memo_and_no_basic_option_is_listed(self):
         html = PAGE.read_text(encoding='utf-8')
-        card = re.search(r'<article[^>]+id="intro">(.*?)</article>', html, re.S).group(1)
-        self.assertRegex(card, r'<h3>Вводное или повторное[^<]*занятие</h3>')
-        self.assertIn('Без медицинской диагностики и врачебного заключения.', card)
+        cards = dict(re.findall(r'<article class="price-card well-card" id="([^"]+)">(.*?)</article>', html, re.S))
+        self.assertEqual(list(cards), ['memo', 'online', 'home'])
+        self.assertIn('<h3>Очное занятие с индивидуальной памяткой</h3>', cards['memo'])
+        self.assertIn('PDF-памятка с упражнениями и техникой выполнения входит в стоимость.', cards['memo'])
 
     def test_author_surname_is_not_declined_in_metadata_or_body(self):
         self.assertNotRegex(PAGE.read_text(encoding='utf-8'), r'Братус[юяе]')

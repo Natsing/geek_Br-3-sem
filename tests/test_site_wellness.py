@@ -51,9 +51,9 @@ class WellnessTests(unittest.TestCase):
             if url.fragment: self.assertIn(url.fragment, Page(target).ids, href)
         self.assertIn('index.html#pricing', page.links)
 
-    def test_all_five_formats_use_the_personal_contact(self):
+    def test_all_four_formats_use_the_personal_contact(self):
         self.assertTrue((SITE / 'wellness.html').is_file(), 'Separate wellness page missing')
-        self.assertEqual(Page(SITE / 'wellness.html').contacts, ['https://t.me/DocBratus'] * 5)
+        self.assertEqual(Page(SITE / 'wellness.html').contacts, ['https://t.me/DocBratus'] * 4)
 
     def test_wellness_portrait_uses_a_full_size_local_photo_with_alt_text(self):
         page = Page(SITE / 'wellness.html')
