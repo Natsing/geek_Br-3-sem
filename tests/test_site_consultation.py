@@ -121,11 +121,11 @@ class ConsultationPageContractTests(unittest.TestCase):
         self.assertNotRegex(card, r"6\s000\s₽")
         self.assertEqual(card.count("8 000 ₽"), 1)
 
-    def test_online_consultation_and_doctor_session_are_separate_at_seven_thousand(self) -> None:
+    def test_online_consultation_is_7000_and_doctor_session_is_5000(self) -> None:
         consultation = self.pricing_card("Онлайн-консультация")
         session = self.pricing_card("Онлайн-занятие с врачом")
-        for card in (consultation, session):
-            self.assertIn("7 000 ₽", card)
+        for card, price in ((consultation, "7 000 ₽"), (session, "5 000 ₽")):
+            self.assertIn(f'<div class="pc-price">{price}</div>', card)
             self.assertIn('href="#booking"', card)
             self.assertNotRegex(card, r"6\s900\s₽")
         self.assertIn("Составление индивидуальной памятки", consultation)

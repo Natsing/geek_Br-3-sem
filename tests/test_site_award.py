@@ -33,8 +33,8 @@ class WebsiteAwardTests(unittest.TestCase):
 
     def test_certificate_has_fullsize_nojs_fallback_and_identified_dialog(self):
         links = [a for tag, a in self.nodes if tag == "a" and "cert-button" in a.get("class", "").split()]
-        self.assertEqual(len(links), 1, "Missing full-size certificate fallback")
-        self.assertEqual(links[0]["href"], "award-prodoctorov-2026.jpg")
+        self.assertEqual([link["href"] for link in links],
+                         ["award-prodoctorov-2026.jpg", "award-napopravku-2026.jpeg"])
         images = [a for tag, a in self.nodes if tag == "img" and a.get("id") == "award-img"]
         self.assertEqual(len(images), 1)
         self.assertEqual((images[0]["width"], images[0]["height"]), ("3555", "2528"))
@@ -51,10 +51,32 @@ class WebsiteAwardTests(unittest.TestCase):
         self.assertEqual(hashlib.sha256(image.read_bytes()).digest(), hashlib.sha256(original.read_bytes()).digest())
 
     def test_award_progressive_assets_are_served_by_the_site(self):
-        self.assertTrue(any(tag == "script" and a.get("src") == "award-2026.js" and "defer" in a for tag, a in self.nodes))
-        self.assertTrue(any(tag == "link" and a.get("href") == "award-2026.css" for tag, a in self.nodes))
+        self.assertTrue(any(tag == "script" and a.get("src", "").split("?")[0] == "award-2026.js" and "defer" in a for tag, a in self.nodes))
+        self.assertTrue(any(tag == "link" and a.get("href", "").split("?")[0] == "award-2026.css" for tag, a in self.nodes))
         for name in ("award-2026.js", "award-2026.css"):
             self.assertTrue((ROOT / "site" / name).is_file())
+
+    def test_napopravku_badge_reaches_award_with_the_original_image(self):
+        self.assertTrue(any(tag == "a" and a.get("href") == "#award-napopravku" for tag, a in self.nodes))
+        self.assertTrue(any(a.get("id") == "award-napopravku" for _, a in self.nodes))
+        image = ROOT / "site/award-napopravku-2026.jpeg"
+        self.assertTrue(image.is_file())
+        self.assertEqual(hashlib.sha256(image.read_bytes()).hexdigest(),
+                         "b82e0ee811c10e4bc647bd7dc5ba9f80394f6a8c76f4e016380240956852a802")
+
+    def test_clinic_booking_links_are_in_owner_approved_order(self):
+        links = {
+            "https://klientiks.ru/app2/OOOSMPMED",
+            "https://www.fiziogroup.ru/specialisty/mikhail-bratus",
+            "https://lasalute-clinic.ru/team/bratus-mihail-andreevich",
+        }
+        rendered = [a["href"] for tag, a in self.nodes if tag == "a"
+                    and "contact-row" in a.get("class", "").split() and a.get("href") in links]
+        self.assertEqual(rendered, [
+            "https://klientiks.ru/app2/OOOSMPMED",
+            "https://www.fiziogroup.ru/specialisty/mikhail-bratus",
+            "https://lasalute-clinic.ru/team/bratus-mihail-andreevich",
+        ])
 
 
 if __name__ == "__main__":
