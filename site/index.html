@@ -188,8 +188,8 @@ img{max-width:100%;display:block}
 .about-text .lead{font-size:18px;color:var(--text)}
 .about-text strong{color:var(--navy)}
 .about-side{display:flex;flex-direction:column;gap:18px}
-.about-photo{height:310px;border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--sky-2);box-shadow:var(--shadow-sm);background:#fff}
-.about-photo img{width:100%;height:100%;object-fit:cover;object-position:center 23%}
+.about-photo{height:clamp(360px,33vw,430px);margin:0;scroll-margin-top:100px;border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--sky-2);box-shadow:var(--shadow-sm);background:#fff}
+.about-photo img{width:100%;height:100%;object-fit:contain;object-position:center bottom}
 .regalia{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .regalia-card{
   background:#fff;border:1px solid var(--sky-2);border-radius:14px;padding:18px;
@@ -403,6 +403,7 @@ img{max-width:100%;display:block}
 .contact-ico.clinic{background:#fff;border:1px solid var(--sky-2);overflow:hidden}
 .contact-ico.clinic img{width:100%;height:100%;object-fit:cover}
 .contact-ico.clinic.smp img{object-fit:contain;padding:4px}
+.contact-ico.clinic.fiziogroup img{object-fit:contain;padding:3px}
 .cb-label{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:18px 0 4px}
 .contact-row .c-meta{flex:1}
 .contact-row small{font-size:12px;color:var(--muted);display:block}
@@ -778,8 +779,8 @@ img{max-width:100%;display:block}
       <p>Веду приём в Москве в МЦ «СМП-Мед», FizioGroup и La Salute, выезжаю на дом и консультирую онлайн. Разработал веб-приложение <strong>Rehabapp</strong> для составления персональных протоколов реабилитации.</p>
     </div>
     <div class="about-side reveal">
-      <figure class="about-photo">
-        <img src="doctor.jpg" alt="Врач-реабилитолог Михаил Братусь" loading="lazy" />
+      <figure class="about-photo" id="doctor-fiziogroup">
+        <img src="doctor-fiziogroup.jpg" width="1200" height="1594" alt="Врач-реабилитолог Михаил Братусь в футболке FizioGroup" loading="lazy" />
       </figure>
       <div class="regalia">
         <div class="regalia-card">
@@ -1177,7 +1178,7 @@ img{max-width:100%;display:block}
       </a>
 
       <a class="contact-row" href="https://www.fiziogroup.ru/specialisty/mikhail-bratus" target="_blank" rel="noopener noreferrer">
-        <div class="contact-ico clinic fg-label" aria-hidden="true">ЛФК</div>
+        <div class="contact-ico clinic fiziogroup"><img src="logos/fiziogroup.svg" width="78" height="48" alt="" loading="lazy" /></div>
         <div class="c-meta"><small>FizioGroup · Динамо</small><b>Запись через FizioGroup</b></div>
         <span aria-hidden="true">›</span>
       </a>

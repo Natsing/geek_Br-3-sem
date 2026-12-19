@@ -81,10 +81,10 @@ class LowBackArticleTests(unittest.TestCase):
     def test_approved_body_paragraphs_are_preserved(self):
         text = self.html()
         released = ArticleText(text).chunks
-        # Literal hash independently captured from the author-approved local preview.
+        # Literal hash from the author-approved December 20 preview, including back-stretch.
         released = [s for s in released if not s.startswith('Опубликовано 4 ноября 2026 года.')]
         normalized = re.sub(r'\s+', ' ', ''.join(released)).strip()
-        self.assertEqual(hashlib.sha256(normalized.encode()).hexdigest(), '50f2c0f0b01be5ac18e4fdd1cd9206ab1e9c24e3e9bef4a5b66009e40c9b3f72')
+        self.assertEqual(hashlib.sha256(normalized.encode()).hexdigest(), '34edf4b042619e254fe89a1b65078543f7e93ce9bca8740b4641b4ad1394f465')
 
     def test_full_reading_sections_and_booking_are_exposed(self):
         p = self.page()

@@ -46,6 +46,15 @@ class BookingContactContractTests(unittest.TestCase):
         self.assertTrue((ROOT / "site" / "logos" / "la-salute-icon.png").is_file())
         self.assertTrue((ROOT / "site" / "logos" / "smp-med-icon.png").is_file())
 
+    def test_fiziogroup_booking_uses_the_clinic_logo(self) -> None:
+        link = 'href="https://www.fiziogroup.ru/specialisty/mikhail-bratus"'
+        booking = self.html.split("<!-- ============ BOOKING", 1)[1].split("</main>", 1)[0]
+        row = booking.split(link, 1)[1].split("</a>", 1)[0]
+        self.assertIn('src="logos/fiziogroup.svg"', row)
+        self.assertNotIn(">ЛФК<", row)
+        self.assertIn("FizioGroup · Динамо", row)
+        self.assertTrue((ROOT / "site" / "logos" / "fiziogroup.svg").is_file())
+
     def test_smp_med_mark_uses_the_approved_centered_asset(self) -> None:
         path = ROOT / "site" / "logos" / "smp-med-icon.png"
         self.assertEqual(

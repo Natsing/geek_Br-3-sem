@@ -94,7 +94,8 @@ class ConsultationPageContractTests(unittest.TestCase):
         )
 
         self.assertIn('class="about-photo"', about)
-        self.assertIn('src="doctor.jpg"', about)
+        self.assertIn('id="doctor-fiziogroup"', about)
+        self.assertIn('src="doctor-fiziogroup.jpg"', about)
 
     def test_pricing_shows_all_approved_formats(self) -> None:
         pricing = self.section(
