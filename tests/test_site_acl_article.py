@@ -78,9 +78,8 @@ class ACLArticleTests(unittest.TestCase):
     def test_all_approved_paragraphs_lists_and_questions_remain_readable(self):
         html = self.html()
         visible = re.sub(r'\s+', ' ', ''.join(Text(html).parts)).strip()
-        # Literal derived independently from the immutable approved Markdown body,
-        # not from the generated HTML or its builder. No external workspace fixture.
-        self.assertEqual(hashlib.sha256(visible.encode()).hexdigest(), '6b6e6621415c24caa8bf133171e1d80b0a8b1b0bfc4b5234755afd5c0ee331bf')
+        # Captured independently from the approved December preview including acl-squat.
+        self.assertEqual(hashlib.sha256(visible.encode()).hexdigest(), 'f1af1e7b6478d3696c3d96d4d4b3a228930b67969902c03ea3d01126a9e969a5')
 
     def test_toc_faq_and_existing_booking_are_available(self):
         h = self.html()
@@ -89,7 +88,7 @@ class ACLArticleTests(unittest.TestCase):
             self.assertIn(anchor, p.ids)
         self.assertEqual(h.count('<summary>'), 7)  # services + mobile TOC + five FAQs
         self.assertIn('https://docbratus.ru/#booking', p.links)
-        self.assertIn('Записаться на консультацию к Михаилу Братусь', h)
+        self.assertIn('Записаться к Михаилу Братусь', h)
 
     def test_cover_is_shared_by_article_card_and_link_preview(self):
         self.html()

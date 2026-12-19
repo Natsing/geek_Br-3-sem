@@ -1,4 +1,4 @@
-"""Reader path and provenance of the two approved December research revisions."""
+"""Reader path and provenance of the approved December research revisions."""
 import hashlib
 import re
 import unittest
@@ -14,6 +14,12 @@ CASES = (
      'https://doi.org/10.1016/j.joca.2026.12.004'),
     (REL, '2026-11-04', 'back-stretch', 'back-study', 'back-shoelaces.jpg',
      'https://pubmed.ncbi.nlm.nih.gov/43146953/'),
+    ('articles/bol-v-shee-uprazhneniya-i-nagruzka.html', '2026-11-11',
+     'neck-home', 'neck-evidence', 'neck-desktop.jpg', 'https://pubmed.ncbi.nlm.nih.gov/42879432/'),
+    ('articles/povrezhdenie-vrashchatelnoj-manzhety-plecha.html', '2026-11-08',
+     'shoulder-jacket', 'shoulder-evidence', 'cuff-jacket.jpg', 'https://pubmed.ncbi.nlm.nih.gov/43085541/'),
+    ('articles/rehabilitaciya-posle-plastiki-pks.html', '2026-11-04',
+     'acl-squat', 'acl-evidence', 'acl-squat.jpg', 'https://pubmed.ncbi.nlm.nih.gov/43020043/'),
 )
 
 
