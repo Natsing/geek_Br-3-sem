@@ -28,6 +28,37 @@ CASES = (
 
 
 class ResearchUpdateTests(unittest.TestCase):
+    def test_postoperative_guides_reachable_and_match_author_review(self):
+        library = Page(SITE / 'articles/index.html')
+        urls = [u.findtext('{*}loc') for u in ET.parse(SITE / 'sitemap.xml').getroot()]
+        guides = (
+            ('spusk-po-lestnice-posle-zameny-kolena.html', 'knee-stairs.jpg', '43114953',
+             'fc6c19ef3a7106f6a08d883466f1142e16952bab21c4a3090ea1ac4effc00226'),
+            ('hodba-posle-operacii-pri-poyasnichnom-stenoze.html', 'stenosis-route.jpg', '42998027',
+             '572edf81ea16325305e49419c69878bfe5493501e838ab7e986bd33351c2eaf0'),
+        )
+        for name, picture, pmid, digest in guides:
+            with self.subTest(page=name):
+                path = SITE / 'articles' / name
+                page = Page(path)
+                self.assertIn(name, library.links)
+                self.assertIn('assets/' + picture, library.assets)
+                self.assertIn('assets/' + picture, page.assets)
+                self.assertTrue((SITE / 'articles/assets' / picture).is_file())
+                self.assertEqual(page.canonical, 'https://docbratus.ru/articles/' + name)
+                self.assertEqual(urls.count(page.canonical), 1)
+                self.assertNotIn('noindex', page.robots)
+                self.assertIn('https://pubmed.ncbi.nlm.nih.gov/' + pmid + '/', page.links)
+                self.assertIn('https://docbratus.ru/#booking', page.links)
+                self.assertIn('https://docbratus.ru/#memo', page.links)
+                self.assertTrue(any('../booking-metrika.js' in a for a in page.assets))
+                for link in page.links:
+                    if link.startswith('#'):
+                        self.assertIn(link[1:], page.ids)
+                content = path.read_text().split('</details><p class="lead">', 1)[1]
+                body = '<p class="lead">' + content.split('<nav aria-label="Читайте также">', 1)[0]
+                self.assertEqual(hashlib.sha256((body.strip() + '\n').encode()).hexdigest(), digest)
+
     def test_knee_text_matches_approved_preview(self):
         article = ArticleText((SITE / KNEE).read_text()).chunks
         body = re.sub(r'\s+', ' ', ''.join(article)).strip()

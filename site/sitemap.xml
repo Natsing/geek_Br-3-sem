@@ -14,7 +14,7 @@
   </url>
   <url>
     <loc>https://docbratus.ru/articles/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -105,6 +105,18 @@
   <url>
     <loc>https://docbratus.ru/articles/reabilitaciya-posle-razryva-ahillova-suhozhiliya.html</loc>
     <lastmod>2026-11-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://docbratus.ru/articles/spusk-po-lestnice-posle-zameny-kolena.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://docbratus.ru/articles/hodba-posle-operacii-pri-poyasnichnom-stenoze.html</loc>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
