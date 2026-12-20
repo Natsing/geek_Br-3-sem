@@ -20,6 +20,10 @@ CASES = (
      'shoulder-jacket', 'shoulder-evidence', 'cuff-jacket.jpg', 'https://pubmed.ncbi.nlm.nih.gov/43085541/'),
     ('articles/rehabilitaciya-posle-plastiki-pks.html', '2026-11-04',
      'acl-squat', 'acl-evidence', 'acl-squat.jpg', 'https://pubmed.ncbi.nlm.nih.gov/43020043/'),
+    ('articles/rehabilitaciya-posle-endoprotezirovaniya-tazobedrennogo-sustava.html', '2026-10-11',
+     'hip-walk', 'hip-evidence', 'hip-walk.jpg', 'https://pubmed.ncbi.nlm.nih.gov/43061647/'),
+    ('articles/reabilitaciya-posle-shva-meniska.html', '2026-11-11',
+     'meniscus-notes', 'meniscus-evidence', 'meniscus-notes.jpg', 'https://pubmed.ncbi.nlm.nih.gov/43076035/'),
 )
 
 
@@ -36,7 +40,8 @@ class ResearchUpdateTests(unittest.TestCase):
         for rel, published, *_ in CASES:
             with self.subTest(page=rel):
                 page = Page(SITE / rel)
-                article = next(a for a in page.schemas[0] if a['@type'] == 'Article')
+                schemas = page.schemas[0] if isinstance(page.schemas[0], list) else page.schemas
+                article = next(a for a in schemas if a['@type'] == 'Article')
                 self.assertEqual(page.canonical, 'https://docbratus.ru/' + rel)
                 self.assertNotIn('noindex', page.robots)
                 self.assertEqual(article['datePublished'], published)
